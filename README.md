@@ -1,3 +1,78 @@
+Aluno: NiloL
+
+Sistema tem o propósito de cadastrar / atualizar e vincular a matrículos aluno, bem como cadastro e busca de professores.
+
+Para testar o sistema (executar em ordem):
+mvn clean compile
+mvn spring-boot:run
+abrir banco H2 e insomnia
+testar as requisições abaixo, de baixo pra cima:
+GET - http://localhost:8080/matriculas
+GET - http://localhost:8080/matriculas
+    json:
+    {
+  "alunoId": 1,
+  "professorId": 1,
+  "turno": "MANHA",
+  "semestre": "2026.1",
+  "observacao": "Primeira matrícula"
+}
+PUT - http://localhost:8080/alunos
+    json:
+    {
+  "id": 1,
+  "nome": "João Souza Atualizado",
+  "telefone": "21977777777",
+  "curso": "ADS"
+}
+GET - http://localhost:8080/professores/listar
+GET - http://localhost:8080/alunos/listar
+POST - http://localhost:8080/alunos
+    json:
+    {
+  "nome": "João Souza",
+  "email": "joao@email.com",
+  "telefone": "21988888888",
+  "ra": "RA001",
+  "curso": "ADS",
+  "endereco": {
+    "logradouro": "Rua B",
+    "bairro": "Copacabana",
+    "cep": "22010000",
+    "complemento": "101",
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
+  }
+}
+POST - http://localhost:8080/professores
+    json:
+    {
+  "nome": "Carlos Silva",
+  "email": "carlos@email.com",
+  "telefone": "21999999999",
+  "registro": "PROF001",
+  "disciplina": "MATEMATICA",
+  "endereco": {
+    "logradouro": "Rua A",
+    "bairro": "Centro",
+    "cep": "22000000",
+    "complemento": "Sala 1",
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ"
+  }
+}
+
+Erro 1: no pom.xmml. trocar "spring-boot-starter-webmvc" por spring-boot-starter-web. Linha 60
+Erro 2: aluno.java. @table está com nome de professores, deve ser alunos. Linha 14 (tbm está marcado no arquivo).
+Erro 3: no DadosListagemAluno.java. Falou arrumar a ordem do "aluno." antes de email e nome wque é o objeto de onde vem os dados e precisa replicar o padrão do record. (tbm está marcado no arquivo).
+Erro 4: no AlunoController.java. Precisa trocar post pelo putmapping na atualização do aluno
+Erro 5: AlunoRepository.java. O repository estava declarado como JpaRepository<Aluno, String>, mas o id da entidade Aluno é Integer. Atualizado para JpaRepository<Aluno, Integer>.
+Erro 6: Matricullacontrolleer, ligado ao de cima, troqueiAluno aluno = alunoRepository.getReferenceById(dados.alunoId().toString()); para Aluno aluno = alunoRepository.getReferenceById(dados.alunoId()); pata manter o id como interger e a coisa funcionar
+Erro 7: tbm no MatricullaController. Parece erro de digitação, só trocar public void excluir(@PathVariable Integer ids), onde esta ids por id nas linhas 59 e 60.
+Erro 8: Professor.java, A linha 47 referencia "nome" quando o correto deve ser email. bastou fazer a trocar. Esse gabarito também aparece comentado.
+
+Outras mudanças: no alunoRepository troquei "Aluno, String" por "Aluno, Interger" e no matriculaRepository removi o ".toString()." da linha 34 (ficou apenas Aluno aluno = alunoRepository.getReferenceById(dados.alunoId());)
+
 ## ANOTATIONS - ANOTAÇÕES
 1. Anotações do Spring Web
 `@RequestMapping("/medicos")`
@@ -38,3 +113,4 @@
 
 OBS:
 1. Sempre defina o lado "dono" da `relação(@JoinColumn)` o lado que tem a `FK(chave estrangeira).`
+
